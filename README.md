@@ -21,6 +21,24 @@ setup
 
 Ganti sandi admin di halaman **Akun saya** setelah masuk pertama kali.
 
+### Alternatif tanpa Laragon
+
+Siapkan PHP dengan ekstensi PDO MySQL, Composer, dan MySQL. Buat database lokal kosong bernama `toscana`. Dari direktori proyek di Bash, jalankan perintah berikut.
+
+```bash
+composer install
+test -f .env || cp .env.example .env
+```
+
+Di `.env`, sesuaikan `DB_HOST`, `DB_PORT`, `DB_DATABASE`, `DB_USERNAME`, dan `DB_PASSWORD`. Pastikan koneksi mengarah ke database lokal tadi. Jalankan `php artisan key:generate` hanya jika `APP_KEY` masih kosong.
+
+```bash
+php artisan migrate --seed
+php artisan serve --port=8000
+```
+
+Buka [halaman reservasi](http://localhost:8000/reservasi) untuk memeriksa formulir. Tekan Ctrl+C untuk berhenti. Pada pemakaian berikutnya, jalankan `php artisan migrate` bila ada migrasi baru, lalu nyalakan server tanpa mengulang seeding.
+
 ## Menyalin data dari website lama
 
 ```
